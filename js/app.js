@@ -328,7 +328,7 @@
     const list = h('div', { class: 'chat' });
     const rows = lines.map((l) => {
       const row = h('div', { class: `line ${l.who}` },
-        h('span', { class: 'avatar' }, l.who === 'p' ? h('span', { class: 'mini-chara', html: charaSVG() }) : '🧒'),
+        h('span', { class: 'avatar' }, l.who === 'p' ? h('span', { class: 'mini-chara', html: charaSVG() }) : h('span', { class: 'mini-kid', html: kidSVG(true) })),
         h('button', { class: 'line-bubble', onclick: () => en(l.en, { who: l.who }) },
           h('span', { class: 'line-en' }, l.en), h('span', { class: 'line-ja' }, l.ja)));
       list.append(row);

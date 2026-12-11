@@ -350,3 +350,5 @@ body[data-screen="play"] .session { min-height: 0; }
   .big-btn { min-height: 76px; font-size: 32px; }
 }
 body[data-screen="parent"] .big-btn { font-size: 24px; min-height: 64px; animation: none; }
+.mini-kid { width: 100%; height: 100%; display: block; }
+.mini-kid svg { width: 100%; height: 100%; display: block; }
