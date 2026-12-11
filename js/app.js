@@ -1,4 +1,4 @@
-// えいご ぽぽ ― 画面・学習の流れ・記録
+// えいご だるま ― 画面・学習の流れ・記録
 (() => {
   'use strict';
 
@@ -78,24 +78,8 @@
   function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
   function fmt(sec) { return `${Math.floor(sec / 60)}:${pad(Math.floor(sec % 60))}`; }
 
-  // 案内役「ぽぽ」（オリジナルキャラクター）
-  function popoSVG() {
-    return `<svg viewBox="0 0 120 124" aria-hidden="true"><g class="pp-body">
-      <path d="M61 24 q-1-8 3-13" stroke="#3E9A4E" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path class="pp-leaf" d="M63 13 C62 4 71-1 80 2 C78 11 71 15 63 13Z" fill="#5BBF6A"/>
-      <ellipse class="pp-wing-l" cx="22" cy="72" rx="10" ry="17" fill="#F2AE2E"/>
-      <ellipse class="pp-wing-r" cx="98" cy="72" rx="10" ry="17" fill="#F2AE2E"/>
-      <path d="M48 108 l-5 8 M48 108 l0 9 M48 108 l5 8 M72 108 l-5 8 M72 108 l0 9 M72 108 l5 8" stroke="#F07D2E" stroke-width="3" stroke-linecap="round"/>
-      <ellipse cx="60" cy="68" rx="41" ry="43" fill="#FFCD45"/>
-      <ellipse cx="60" cy="84" rx="26" ry="23" fill="#FFF2C4"/>
-      <g class="pp-eyes"><ellipse cx="45" cy="60" rx="6" ry="7.5" fill="#2B2B3A"/><circle cx="47.2" cy="57.2" r="2.3" fill="#fff"/>
-      <ellipse cx="75" cy="60" rx="6" ry="7.5" fill="#2B2B3A"/><circle cx="77.2" cy="57.2" r="2.3" fill="#fff"/></g>
-      <ellipse cx="34" cy="72" rx="6.5" ry="4" fill="#FF9AA2" opacity=".75"/><ellipse cx="86" cy="72" rx="6.5" ry="4" fill="#FF9AA2" opacity=".75"/>
-      <path class="pp-beak-b" d="M54 71 L66 71 L60 77Z" fill="#E36A24"/>
-      <path class="pp-beak-t" d="M53 66 L67 66 L60 73Z" fill="#FF8A3D"/>
-    </g></svg>`;
-  }
-  function popo(cls = '') { return h('div', { class: `popo ${cls}`, html: popoSVG() }); }
+  // 案内役「だるま」（オリジナルキャラクター）の絵は js/chara.js
+  function chara(cls = '') { return h('div', { class: `chara ${cls}`, html: charaSVG() }); }
 
   // 読み上げ（設定を反映）
   const set = () => S.settings;
@@ -138,10 +122,10 @@
 
     const bubbleText = done ? 'きょうは もう できたね！ また あした あそぼう！'
       : resume ? 'つづきから やろう！'
-        : 'こんにちは！ ぼく ぽぽ。 いっしょに えいごを しよう！';
+        : 'こんにちは！ ぼく だるま。 いっしょに えいごを しよう！';
 
     app.replaceChildren(h('div', { class: 'home' },
-      h('div', { class: 'guide' }, popo('idle'), h('div', { class: 'bubble' }, bubbleText)),
+      h('div', { class: 'guide' }, chara('idle'), h('div', { class: 'bubble' }, bubbleText)),
       h('section', { class: 'unit-card' },
         h('div', { class: 'unit-top' },
           h('span', { class: 'unit-week' }, `だい${wk}しゅう`),
@@ -200,7 +184,7 @@
       h('span', { class: 'step-icon' }, STEP_INFO[k].icon), h('span', { class: 'step-label' }, STEP_INFO[k].label))));
     s.el.fill = h('div', { class: 'tfill' });
     s.el.ttext = h('span', { class: 'ttext' }, '0:00');
-    s.el.popo = popo('idle');
+    s.el.chara = chara('idle');
     s.el.bubble = h('div', { class: 'bubble' }, '');
     s.el.stage = h('section', { class: 'stage' });
     s.el.dots = h('div', { class: 'dots' });
@@ -212,7 +196,7 @@
         stepsEl),
       h('div', { class: 'timer', 'aria-label': 'たいまー' },
         h('div', { class: 'ttrack' }, s.el.fill, h('span', { class: 'tgoal' }, '🏁')), s.el.ttext),
-      h('div', { class: 'guide small' }, s.el.popo, s.el.bubble),
+      h('div', { class: 'guide small' }, s.el.chara, s.el.bubble),
       s.el.stage, s.el.dots, s.el.action));
 
     // タイマーは自動で動く（画面が隠れている間は止まる）
@@ -259,22 +243,22 @@
   }
 
   // ---- 器の操作 ----
-  function setPopo(s, mood) { s.el.popo.className = `popo ${mood}`; }
+  function setChara(s, mood) { s.el.chara.className = `chara ${mood}`; }
   async function talk(s, text, { speak = true } = {}) {
     guard(s);
     s.el.bubble.textContent = text;
     if (!speak) return;
-    setPopo(s, 'talk');
+    setChara(s, 'talk');
     await ja(text);
     guard(s);
-    setPopo(s, 'idle');
+    setChara(s, 'idle');
   }
   async function sayEn(s, text, opts = {}) {
     guard(s);
-    if ((opts.who || 'p') === 'p') setPopo(s, 'talk');
+    if ((opts.who || 'p') === 'p') setChara(s, 'talk');
     await en(text, opts);
     guard(s);
-    setPopo(s, 'idle');
+    setChara(s, 'idle');
   }
   function dots(s, total, at) {
     s.el.dots.replaceChildren(...Array.from({ length: total }, (_, i) =>
@@ -295,11 +279,11 @@
   function clearAction(s) { s.el.action.replaceChildren(); }
   async function praise(s, extra) {
     Speech.sfx.good();
-    setPopo(s, 'happy');
+    setChara(s, 'happy');
     s.el.bubble.textContent = extra || pick(PRAISE);
     await wait(900);
     guard(s);
-    setPopo(s, 'idle');
+    setChara(s, 'idle');
   }
 
   // まねして言う。マイクが使えるときは判定、使えないときは「いえた！」ボタン
@@ -315,14 +299,14 @@
       s.el.bubble.textContent = attempt === 0 ? 'まねして いってみよう！' : 'もういちど いってみよう！';
       await bigButton(s, '🎤 いってみよう', 'mic');
       Speech.stop();
-      setPopo(s, 'listen');
+      setChara(s, 'listen');
       s.el.bubble.textContent = 'きいてるよ…';
       const listening = h('div', { class: 'big-btn listening', role: 'status' }, h('span', { class: 'wave' }), 'きいてるよ');
       s.el.action.replaceChildren(listening);
       const res = await Speech.listen();
       guard(s);
       clearAction(s);
-      setPopo(s, 'idle');
+      setChara(s, 'idle');
       if (Speech.judge(target, res.alts, extra)) { await praise(s); return; }
       if (res.error === 'not-allowed' || res.error === 'service-not-allowed' || res.error === 'unsupported' || res.error === 'start') {
         s.mic = false; // この回はマイクなしで続ける
@@ -344,7 +328,7 @@
     const list = h('div', { class: 'chat' });
     const rows = lines.map((l) => {
       const row = h('div', { class: `line ${l.who}` },
-        h('span', { class: 'avatar' }, l.who === 'p' ? h('span', { class: 'mini-popo', html: popoSVG() }) : '🧒'),
+        h('span', { class: 'avatar' }, l.who === 'p' ? h('span', { class: 'mini-chara', html: charaSVG() }) : '🧒'),
         h('button', { class: 'line-bubble', onclick: () => en(l.en, { who: l.who }) },
           h('span', { class: 'line-en' }, l.en), h('span', { class: 'line-ja' }, l.ja)));
       list.append(row);
@@ -352,14 +336,14 @@
     });
     s.el.stage.replaceChildren(list);
     dots(s, lines.length, 0);
-    await talk(s, 'ぽぽと おはなし しよう。 きいて、 まねしてね！');
+    await talk(s, 'だるまと おはなし しよう。 きいて、 まねしてね！');
     for (let i = 0; i < lines.length; i++) {
       guard(s);
       rows.forEach((r, j) => { r.classList.toggle('now', j === i); r.classList.toggle('later', j > i); });
       rows[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       dots(s, lines.length, i);
       const l = lines[i];
-      s.el.bubble.textContent = l.who === 'p' ? 'ぽぽが いうよ。 よく きいてね' : 'きみの ばん！ まずは きいてね';
+      s.el.bubble.textContent = l.who === 'p' ? 'だるまが いうよ。 よく きいてね' : 'きみの ばん！ まずは きいてね';
       await sayEn(s, l.en, { who: l.who });
       await tryToSay(s, l.en, { who: l.who });
       rows[i].classList.add('ok');
@@ -527,7 +511,7 @@
     const card = h('div', { class: 'finish' },
       h('div', { class: 'confetti', 'aria-hidden': 'true' }, Array.from({ length: 24 }, (_, i) =>
         h('i', { style: `--x:${(i * 37) % 100}%;--d:${(i % 6) * 0.15}s;--c:${['#FF8A3D', '#5BBF6A', '#4DA3FF', '#FFCD45', '#FF7FA8'][i % 5]}` }))),
-      h('div', { class: 'finish-popo' }, popo('cheer')),
+      h('div', { class: 'finish-chara' }, chara('cheer')),
       h('h1', { class: 'finish-title' }, s.kind === 'daily' ? 'よく がんばったね！' : 'れんしゅう おしまい！'),
       h('p', { class: 'finish-sub' }, s.kind === 'daily' ? 'きょうは おしまい。 また あしたね！' : 'よく できました！'),
       s.kind === 'daily' ? h('div', { class: 'stamps big' }, dates.map((d, i) =>
@@ -538,7 +522,7 @@
       learned.length ? h('div', { class: 'learned' }, learned.map((w) =>
         h('button', { class: 'learned-chip', onclick: () => en(w.en) }, h('span', {}, w.pic), h('span', {}, w.en)))) : null);
     s.el.stage.replaceChildren(card);
-    s.el.popo.parentElement.classList.add('hide');
+    s.el.chara.parentElement.classList.add('hide');
     Speech.sfx.fanfare();
     await wait(600);
     guard(s);
@@ -596,8 +580,8 @@
     }
     async function playTest() {
       Speech.sfx.unlock();
-      await Speech.speak("Hello! I'm Popo. Let's learn English!", { lang: 'en-US', rate: set().rate, pitch: 1.25, voiceURI: set().voiceURI });
-      await Speech.speak('こんにちは。 ぼく ぽぽ だよ。', { lang: 'ja-JP', rate: 1.05, pitch: 1.2 });
+      await Speech.speak("Hello! I'm Daruma. Let's learn English!", { lang: 'en-US', rate: set().rate, pitch: 1.25, voiceURI: set().voiceURI });
+      await Speech.speak('こんにちは。 ぼく だるま だよ。', { lang: 'ja-JP', rate: 1.05, pitch: 1.2 });
       ttsButtons();
     }
     async function micTest(btn) {
@@ -633,7 +617,7 @@
 
     const micBtn = h('button', { class: 'check-btn', onclick: (e) => micTest(e.currentTarget) }, '🎤 テスト開始（「apple」と言う）');
     app.replaceChildren(h('div', { class: 'parent' },
-      h('div', { class: 'guide' }, popo('idle'), h('div', { class: 'bubble' }, 'はじめに、この たんまつで うごくか たしかめるよ。 おうちの ひとと いっしょに やってね。')),
+      h('div', { class: 'guide' }, chara('idle'), h('div', { class: 'bubble' }, 'はじめに、この たんまつで うごくか たしかめるよ。 おうちの ひとと いっしょに やってね。')),
       h('h1', {}, '端末チェック（おうちの方へ）'),
       h('p', { class: 'lead' }, 'このアプリは、ブラウザの「音声読み上げ」と「音声認識（マイク判定）」を使います。お子さんが使う端末・開き方（museから開く場合はその状態）で確認してください。'),
       h('section', { class: 'panel' },
@@ -749,7 +733,7 @@
             },
           }, '記録を消す')),
         h('p', { class: 'small' }, '記録はこの端末のブラウザの中だけに保存され、どこにも送信されません。マイクの音声はブラウザの音声認識機能に渡されます（Chrome では Google のサーバーで認識されます）。'),
-        h('p', { class: 'small' }, '案内役「ぽぽ」と教材はこのアプリのオリジナルです。'))));
+        h('p', { class: 'small' }, '案内役「だるま」と教材はこのアプリのオリジナルです。'))));
   }
 
   // ---------------- 起動 ----------------

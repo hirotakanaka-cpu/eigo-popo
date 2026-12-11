@@ -1,8 +1,8 @@
 // オフライン対応のサービスワーカー
 // 表示はキャッシュから即座に行い、裏で最新版を取得してキャッシュを更新する（次回起動時に反映）
-const CACHE = 'eigo-popo-v1';
+const CACHE = 'eigo-popo-v2';
 const ASSETS = [
-  './', 'index.html', 'css/style.css', 'js/units.js', 'js/speech.js', 'js/app.js',
+  './', 'index.html', 'css/style.css', 'js/units.js', 'js/speech.js', 'js/chara.js', 'js/app.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'
 ];
 

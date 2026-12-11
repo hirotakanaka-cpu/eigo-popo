@@ -96,12 +96,14 @@ const Speech = (() => {
     "what's": 'what is', "how's": 'how is', "here's": 'here is', "can't": 'can not', "that's": 'that is',
   };
   const SKIP = new Set(['a', 'an', 'the']);
+  // キャラクターの名前は聞き取りがぶれやすいので、似た聞き取り結果を同じ言葉とみなす
+  const ALIAS = { drama: 'daruma', dharma: 'daruma', daroma: 'daruma', darma: 'daruma', karuma: 'daruma' };
 
   function norm(s) {
     let t = String(s).toLowerCase().replace(/[’‘`]/g, "'");
     t = t.replace(/\d+/g, (d) => (+d <= 12 ? ` ${NUM[+d]} ` : ` ${d} `));
     t = t.replace(/[^a-z' ]+/g, ' ');
-    return t.split(/\s+/).filter(Boolean).flatMap((w) => (EXPAND[w] || w.replace(/'/g, '')).split(' '));
+    return t.split(/\s+/).filter(Boolean).flatMap((w) => (EXPAND[w] || ALIAS[w] || w.replace(/'/g, '')).split(' '));
   }
   function lev(a, b) {
     const m = a.length, n = b.length;
